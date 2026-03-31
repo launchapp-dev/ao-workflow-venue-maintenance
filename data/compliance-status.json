@@ -1,0 +1,242 @@
+{
+  "last_updated": "2026-03-24",
+  "venues": {
+    "concert-hall": {
+      "fire-alarm": {
+        "status": "compliant",
+        "last_inspection": "2026-03-01",
+        "next_due": "2026-04-01",
+        "open_findings": []
+      },
+      "sprinkler-system": {
+        "status": "compliant",
+        "last_inspection": "2026-02-15",
+        "next_due": "2026-05-15",
+        "open_findings": []
+      },
+      "emergency-lighting": {
+        "status": "overdue",
+        "last_inspection": "2025-11-15",
+        "next_due": "2025-12-15",
+        "open_findings": [
+          {
+            "finding_ref": "INS-2026-002",
+            "description": "3 units non-functional in balcony section B",
+            "corrective_action_deadline": "2026-04-23",
+            "regulation": "NFPA 101 Section 7.9"
+          }
+        ]
+      },
+      "fire-extinguishers": {
+        "status": "compliant",
+        "last_inspection": "2026-03-01",
+        "next_due": "2026-04-01",
+        "open_findings": []
+      },
+      "hvac": {
+        "status": "due-soon",
+        "last_inspection": "2026-01-10",
+        "next_due": "2026-04-10",
+        "open_findings": [
+          {
+            "finding_ref": "INS-2026-001",
+            "description": "AHU-3 compressor bearing noise and vibration",
+            "corrective_action_deadline": "2026-04-23",
+            "regulation": "ASHRAE 62.1"
+          }
+        ]
+      },
+      "electrical-panels": {
+        "status": "compliant",
+        "last_inspection": "2025-10-15",
+        "next_due": "2026-04-15",
+        "open_findings": []
+      },
+      "structural": {
+        "status": "compliant",
+        "last_inspection": "2025-11-20",
+        "next_due": "2026-11-20",
+        "open_findings": []
+      },
+      "ada-accessibility": {
+        "status": "compliant",
+        "last_inspection": "2026-01-20",
+        "next_due": "2027-01-20",
+        "open_findings": []
+      },
+      "elevator": {
+        "status": "compliant",
+        "last_inspection": "2026-03-10",
+        "next_due": "2026-04-10",
+        "open_findings": []
+      }
+    },
+    "conference-center": {
+      "fire-alarm": {
+        "status": "compliant",
+        "last_inspection": "2026-03-05",
+        "next_due": "2026-04-05",
+        "open_findings": []
+      },
+      "sprinkler-system": {
+        "status": "compliant",
+        "last_inspection": "2026-02-20",
+        "next_due": "2026-05-20",
+        "open_findings": []
+      },
+      "emergency-lighting": {
+        "status": "compliant",
+        "last_inspection": "2026-03-05",
+        "next_due": "2026-04-05",
+        "open_findings": []
+      },
+      "hvac": {
+        "status": "compliant",
+        "last_inspection": "2026-01-20",
+        "next_due": "2026-04-20",
+        "open_findings": []
+      },
+      "electrical-panels": {
+        "status": "overdue",
+        "last_inspection": "2025-08-15",
+        "next_due": "2026-02-15",
+        "open_findings": [
+          {
+            "finding_ref": "INS-2026-005",
+            "description": "Panel C breakers 14 and 16 elevated thermal signature",
+            "corrective_action_deadline": "2026-04-23",
+            "regulation": "NFPA 70E"
+          }
+        ]
+      },
+      "plumbing": {
+        "status": "compliant",
+        "last_inspection": "2026-01-25",
+        "next_due": "2026-04-25",
+        "open_findings": []
+      },
+      "kitchen-hood-suppression": {
+        "status": "compliant",
+        "last_inspection": "2026-03-24",
+        "next_due": "2026-06-24",
+        "open_findings": []
+      },
+      "ada-accessibility": {
+        "status": "compliant",
+        "last_inspection": "2025-12-10",
+        "next_due": "2026-12-10",
+        "open_findings": []
+      },
+      "elevator": {
+        "status": "compliant",
+        "last_inspection": "2026-03-12",
+        "next_due": "2026-04-12",
+        "open_findings": []
+      }
+    },
+    "outdoor-amphitheater": {
+      "fire-alarm": {
+        "status": "compliant",
+        "last_inspection": "2026-03-01",
+        "next_due": "2026-04-01",
+        "open_findings": []
+      },
+      "emergency-lighting": {
+        "status": "compliant",
+        "last_inspection": "2026-03-01",
+        "next_due": "2026-04-01",
+        "open_findings": []
+      },
+      "fire-extinguishers": {
+        "status": "compliant",
+        "last_inspection": "2026-03-01",
+        "next_due": "2026-04-01",
+        "open_findings": []
+      },
+      "structural": {
+        "status": "compliant",
+        "last_inspection": "2026-03-24",
+        "next_due": "2027-03-24",
+        "open_findings": []
+      },
+      "electrical-panels": {
+        "status": "due-soon",
+        "last_inspection": "2025-10-01",
+        "next_due": "2026-04-01",
+        "open_findings": []
+      },
+      "ada-accessibility": {
+        "status": "violation",
+        "last_inspection": "2024-09-15",
+        "next_due": "2025-09-15",
+        "open_findings": [
+          {
+            "finding_ref": "PREV-2025-ADA-001",
+            "description": "Accessible route to reserved seating section blocked by temporary storage — not corrected from previous season",
+            "corrective_action_deadline": "2026-04-01",
+            "regulation": "ADA Standards for Accessible Design Section 402",
+            "regulatory_notification_required": true
+          }
+        ]
+      }
+    },
+    "banquet-hall": {
+      "fire-alarm": {
+        "status": "compliant",
+        "last_inspection": "2026-03-08",
+        "next_due": "2026-04-08",
+        "open_findings": []
+      },
+      "sprinkler-system": {
+        "status": "compliant",
+        "last_inspection": "2026-01-10",
+        "next_due": "2026-04-10",
+        "open_findings": []
+      },
+      "emergency-lighting": {
+        "status": "compliant",
+        "last_inspection": "2026-03-08",
+        "next_due": "2026-04-08",
+        "open_findings": []
+      },
+      "plumbing": {
+        "status": "compliant",
+        "last_inspection": "2026-03-24",
+        "next_due": "2026-06-24",
+        "open_findings": [
+          {
+            "finding_ref": "INS-2026-006",
+            "description": "Women's restroom floor drain backing up in stall 3",
+            "corrective_action_deadline": "2026-03-31",
+            "regulation": "Oregon Plumbing Specialty Code"
+          }
+        ]
+      },
+      "structural": {
+        "status": "overdue",
+        "last_inspection": "2025-03-10",
+        "next_due": "2026-03-10",
+        "open_findings": [
+          {
+            "finding_ref": "INS-2026-007",
+            "description": "Hairline cracks in terrace railing base posts — 2 locations",
+            "corrective_action_deadline": "2026-04-23",
+            "regulation": "Oregon Structural Specialty Code"
+          }
+        ]
+      },
+      "kitchen-hood-suppression": {
+        "status": "compliant",
+        "last_inspection": "2026-02-01",
+        "next_due": "2026-05-01",
+        "open_findings": []
+      },
+      "ada-accessibility": {
+        "status": "compliant",
+        "last_inspection": "2025-11-15",
+        "next_due": "2026-11-15",
+        "open_findings": []
+      }
+    }
+  }
+}

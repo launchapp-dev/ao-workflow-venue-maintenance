@@ -1,0 +1,21 @@
+{
+  "wo_id": "WO-2026-004",
+  "created_date": "2026-03-24",
+  "venue": "Riverfront Banquet Hall",
+  "zone": "outdoor-terrace",
+  "system": "structural",
+  "description": "Structural assessment of hairline cracks in terrace railing base posts at east terrace (2 locations). Engineer to determine if cracks are cosmetic or indicative of rebar corrosion or settlement. Provide written assessment with remediation recommendations.",
+  "priority": "P2",
+  "emergency": false,
+  "finding_ref": "INS-2026-007",
+  "required_certification": "licensed-structural-engineer",
+  "estimated_hours": 4,
+  "estimated_cost": 1800,
+  "assigned_contractor": "willamette-structural",
+  "scheduled_date": "2026-04-01",
+  "due_date": "2026-03-31",
+  "status": "open",
+  "budget_flagged": false,
+  "approval_required": false,
+  "notes": "Terrace events must not be booked until engineer clears the railing or remediation is complete."
+}

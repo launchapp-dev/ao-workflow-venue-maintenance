@@ -1,0 +1,93 @@
+[
+  {
+    "wo_id": "WO-2025-041",
+    "venue": "Meridian Concert Hall",
+    "zone": "mechanical-room",
+    "system": "hvac",
+    "description": "Q3 HVAC quarterly maintenance — all 12 AHUs serviced, filters replaced, coils cleaned",
+    "contractor_id": "portland-hvac",
+    "estimated_cost": 3200,
+    "actual_cost": 3200,
+    "completion_date": "2025-10-15",
+    "quality_rating": 5,
+    "notes": "Excellent work. All units documented. On time."
+  },
+  {
+    "wo_id": "WO-2025-038",
+    "venue": "Cascade Conference Center",
+    "zone": "catering-kitchen",
+    "system": "kitchen-hood-suppression",
+    "description": "Semi-annual hood cleaning and suppression system inspection",
+    "contractor_id": "apex-fire-protection",
+    "estimated_cost": 950,
+    "actual_cost": 950,
+    "completion_date": "2025-10-01",
+    "quality_rating": 5,
+    "notes": "Certificate of cleaning issued. Copy filed."
+  },
+  {
+    "wo_id": "WO-2025-031",
+    "venue": "Hillside Amphitheater",
+    "zone": "entry-gates",
+    "system": "general",
+    "description": "Pre-season inspection and repair — gate hinges, locks, turnstile maintenance",
+    "contractor_id": "metro-general-contractors",
+    "estimated_cost": 2400,
+    "actual_cost": 2750,
+    "completion_date": "2025-09-10",
+    "quality_rating": 3,
+    "notes": "Cost came in higher than estimate due to two additional broken turnstile components. Work adequate."
+  },
+  {
+    "wo_id": "WO-2025-024",
+    "venue": "Riverfront Banquet Hall",
+    "zone": "mechanical-room",
+    "system": "plumbing",
+    "description": "Q2 plumbing inspection and drain cleaning",
+    "contractor_id": "columbia-plumbing",
+    "estimated_cost": 650,
+    "actual_cost": 650,
+    "completion_date": "2025-07-22",
+    "quality_rating": 4,
+    "notes": "Minor scheduling delay but good work quality."
+  },
+  {
+    "wo_id": "WO-2025-018",
+    "venue": "Meridian Concert Hall",
+    "zone": "seating-main",
+    "system": "general",
+    "description": "Annual seat inspection and refurbishment — replaced 47 seat cushions, repaired 12 armrests",
+    "contractor_id": "metro-general-contractors",
+    "estimated_cost": 8500,
+    "actual_cost": 8200,
+    "completion_date": "2025-07-01",
+    "quality_rating": 5,
+    "notes": "Completed ahead of schedule and under budget. Excellent quality."
+  },
+  {
+    "wo_id": "WO-2025-012",
+    "venue": "Cascade Conference Center",
+    "zone": "main-hall",
+    "system": "electrical-panels",
+    "description": "Semi-annual electrical panel inspection — Panels A, B, C, D",
+    "contractor_id": "cascade-electric",
+    "estimated_cost": 1400,
+    "actual_cost": 1400,
+    "completion_date": "2025-08-15",
+    "quality_rating": 4,
+    "notes": "Good inspection. No issues found at time of inspection (Panel C issue developed since)."
+  },
+  {
+    "wo_id": "WO-2025-007",
+    "venue": "Riverfront Banquet Hall",
+    "zone": "outdoor-terrace",
+    "system": "general",
+    "description": "Terrace power washing and sealant reapplication",
+    "contractor_id": "metro-general-contractors",
+    "estimated_cost": 1800,
+    "actual_cost": 1650,
+    "completion_date": "2025-05-15",
+    "quality_rating": 4,
+    "notes": "Under budget. Good work."
+  }
+]

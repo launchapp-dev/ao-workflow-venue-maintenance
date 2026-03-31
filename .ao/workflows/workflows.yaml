@@ -1,0 +1,119 @@
+default_workflow_ref: weekly-inspection
+
+workflows:
+  - id: weekly-inspection
+    name: "Weekly Venue Inspection"
+    description: "Conduct routine inspections across all venues, log findings, generate and dispatch work orders, update compliance status"
+    phases:
+      - inspect-venues
+      - triage-findings:
+          on_verdict:
+            emergency:
+              target: generate-work-orders
+            action-needed:
+              target: generate-work-orders
+            clear:
+              target: update-compliance
+      - generate-work-orders
+      - dispatch-contractors
+      - update-compliance
+      - review-compliance:
+          on_verdict:
+            compliant:
+              target: null
+            action-required:
+              target: null
+            rework:
+              target: inspect-venues
+          max_rework_attempts: 2
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: emergency-response
+    name: "Emergency Response"
+    description: "Handle urgent facility issues that cannot wait for the weekly inspection cycle"
+    phases:
+      - assess-emergency
+      - emergency-dispatch:
+          on_verdict:
+            dispatched:
+              target: create-emergency-wo
+            escalate:
+              target: null
+            downgrade:
+              target: null
+      - create-emergency-wo
+      - log-compliance-impact
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: monthly-pm-cycle
+    name: "Monthly Preventive Maintenance Cycle"
+    description: "Schedule and dispatch all preventive maintenance tasks due for the current month"
+    phases:
+      - generate-pm-schedule
+      - dispatch-pm-work
+      - review-pm-plan:
+          on_verdict:
+            approve:
+              target: null
+            rework:
+              target: generate-pm-schedule
+            flag:
+              target: null
+          max_rework_attempts: 2
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: close-work-orders
+    name: "Close Work Orders"
+    description: "Verify completed contractor work, accept or reject, archive to maintenance history, update compliance records"
+    phases:
+      - verify-completion
+      - assess-quality:
+          on_verdict:
+            accepted:
+              target: close-and-archive
+            deficient:
+              target: null
+            rejected:
+              target: null
+      - close-and-archive
+      - update-compliance-records
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: quarterly-report
+    name: "Quarterly Facility Health Report"
+    description: "Compile comprehensive maintenance metrics, compliance status, and budget analysis for management"
+    phases:
+      - compile-metrics
+      - compile-compliance-summary
+      - generate-quarterly-report
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true

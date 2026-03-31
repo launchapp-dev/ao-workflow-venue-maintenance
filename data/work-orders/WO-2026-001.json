@@ -1,0 +1,21 @@
+{
+  "wo_id": "WO-2026-001",
+  "created_date": "2026-03-24",
+  "venue": "Meridian Concert Hall",
+  "zone": "seating-balcony",
+  "system": "emergency-lighting",
+  "description": "Replace 3 non-functional emergency light units in balcony section B (units 14B, 17B, 22B). Verify all units in section B after replacement. Document compliance with NFPA 101 Section 7.9.",
+  "priority": "P2",
+  "emergency": false,
+  "finding_ref": "INS-2026-002",
+  "required_certification": "licensed-electrician",
+  "estimated_hours": 3,
+  "estimated_cost": 850,
+  "assigned_contractor": "cascade-electric",
+  "scheduled_date": "2026-03-26",
+  "due_date": "2026-03-25",
+  "status": "assigned",
+  "budget_flagged": false,
+  "approval_required": false,
+  "notes": "Must be completed before April 2 concert booking. Test all units post-replacement."
+}

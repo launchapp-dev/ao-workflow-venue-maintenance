@@ -1,0 +1,21 @@
+{
+  "wo_id": "WO-2026-003",
+  "created_date": "2026-03-24",
+  "venue": "Cascade Conference Center",
+  "zone": "parking-garage",
+  "system": "electrical-panels",
+  "description": "Inspect and remediate Panel C breakers 14 and 16 — thermal imaging shows elevated temperature above NFPA 70E threshold. Check for loose connections, overloaded circuits, or failing breakers. Replace breakers as needed.",
+  "priority": "P2",
+  "emergency": false,
+  "finding_ref": "INS-2026-005",
+  "required_certification": "licensed-electrician",
+  "estimated_hours": 4,
+  "estimated_cost": 1200,
+  "assigned_contractor": "cascade-electric",
+  "scheduled_date": "2026-03-27",
+  "due_date": "2026-03-25",
+  "status": "assigned",
+  "budget_flagged": false,
+  "approval_required": false,
+  "notes": "Panel C also feeds parking garage lighting. Coordinate with facility to ensure backup lighting available during work."
+}

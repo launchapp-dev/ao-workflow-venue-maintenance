@@ -1,0 +1,89 @@
+venues:
+  - id: concert-hall
+    name: "Meridian Concert Hall"
+    type: indoor-assembly
+    capacity: 1800
+    square_footage: 42000
+    year_built: 1987
+    last_renovation: 2018
+    operating_hours: "Mon-Sun 08:00-24:00"
+    zones:
+      - stage
+      - seating-main
+      - seating-balcony
+      - lobby-main
+      - lobby-upper
+      - restrooms-main
+      - restrooms-balcony
+      - green-room
+      - loading-dock
+      - mechanical-room
+      - parking-lot
+    primary_contact: "ops-manager@meridianvenues.com"
+    address: "400 Symphony Way, Portland, OR 97204"
+
+  - id: conference-center
+    name: "Cascade Conference Center"
+    type: conference-banquet
+    capacity: 600
+    square_footage: 28000
+    year_built: 2004
+    last_renovation: 2021
+    operating_hours: "Mon-Sun 07:00-22:00"
+    zones:
+      - main-hall
+      - breakout-rooms
+      - pre-function-space
+      - catering-kitchen
+      - restrooms-east
+      - restrooms-west
+      - loading-dock
+      - mechanical-room
+      - parking-garage
+    primary_contact: "ops-manager@meridianvenues.com"
+    address: "150 Convention Blvd, Portland, OR 97201"
+
+  - id: outdoor-amphitheater
+    name: "Hillside Amphitheater"
+    type: outdoor-assembly
+    capacity: 5000
+    square_footage: 85000
+    year_built: 1995
+    last_renovation: 2016
+    operating_hours: "Apr-Oct: Daily 10:00-23:00 (seasonal)"
+    zones:
+      - stage-covered
+      - seating-lawn
+      - seating-reserved
+      - entry-gates
+      - concession-stands
+      - restroom-facilities
+      - backstage
+      - loading-access
+      - parking-main
+      - parking-overflow
+    primary_contact: "ops-manager@meridianvenues.com"
+    address: "2200 Hillside Drive, Portland, OR 97221"
+    seasonal: true
+    season_open: "April 1"
+    season_close: "October 31"
+
+  - id: banquet-hall
+    name: "Riverfront Banquet Hall"
+    type: banquet-event
+    capacity: 400
+    square_footage: 18000
+    year_built: 2011
+    last_renovation: 2023
+    operating_hours: "Mon-Sun 09:00-02:00"
+    zones:
+      - grand-ballroom
+      - bridal-suite
+      - catering-kitchen
+      - bar-service
+      - restrooms
+      - outdoor-terrace
+      - loading-dock
+      - mechanical-room
+    primary_contact: "ops-manager@meridianvenues.com"
+    address: "800 Waterfront Park, Portland, OR 97209"

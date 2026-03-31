@@ -1,0 +1,109 @@
+compliance_requirements:
+  - regulation: "NFPA 101 Life Safety Code"
+    scope: "All venues (assembly occupancies)"
+    systems_covered: [fire-alarm, sprinkler-system, emergency-lighting, exit-signage, egress-paths]
+    inspection_authority: "Oregon State Fire Marshal"
+    corrective_action_deadline_days:
+      P1: 3
+      P2: 30
+      P3: 90
+    mandatory_notification:
+      triggers:
+        - "Fire suppression system failure"
+        - "Fire alarm system failure or impairment > 4 hours"
+        - "Blocked or compromised emergency exit"
+      notify_who: "Oregon State Fire Marshal Office"
+      notify_within_hours: 8
+      documentation_required: "Impairment permit (NFPA 25/72 hot work procedure)"
+
+  - regulation: "ADA Standards for Accessible Design (2010)"
+    scope: "All venues (public accommodations)"
+    systems_covered: [accessible-routes, accessible-restrooms, accessible-seating, accessible-parking, signage]
+    inspection_authority: "U.S. Department of Justice (civil enforcement)"
+    corrective_action_deadline_days:
+      P1: 30
+      P2: 90
+      P3: 180
+    mandatory_notification:
+      triggers:
+        - "Accessible route blocked or unavailable during public event"
+        - "Accessible restroom out of service with no alternative"
+      notify_who: "Internal legal counsel + facilities director"
+      notify_within_hours: 4
+      documentation_required: "Accommodation plan with temporary alternatives"
+
+  - regulation: "OSHA 29 CFR Part 1910 General Industry"
+    scope: "All venues (worker safety)"
+    systems_covered: [electrical-safety, fall-protection, lockout-tagout, hazmat-storage]
+    inspection_authority: "Oregon OSHA"
+    corrective_action_deadline_days:
+      P1: 0
+      P2: 30
+      P3: 90
+    mandatory_notification:
+      triggers:
+        - "Employee injury requiring hospitalization"
+        - "Imminent danger identified"
+      notify_who: "Oregon OSHA"
+      notify_within_hours: 8
+
+  - regulation: "Oregon Structural Specialty Code (OSSC)"
+    scope: "Concert Hall, Outdoor Amphitheater"
+    systems_covered: [structural, foundation, roof]
+    inspection_authority: "City of Portland Bureau of Development Services"
+    corrective_action_deadline_days:
+      P1: 7
+      P2: 60
+      P3: 180
+    mandatory_notification:
+      triggers:
+        - "Structural damage affecting load-bearing elements"
+        - "Roof failure or significant water infiltration"
+      notify_who: "City of Portland BDS"
+      notify_within_hours: 24
+
+  - regulation: "Oregon Health Authority Food Code"
+    scope: "Conference Center, Banquet Hall (food service venues)"
+    systems_covered: [kitchen-hood-suppression, kitchen-equipment, plumbing-food-service]
+    inspection_authority: "Multnomah County Environmental Health"
+    corrective_action_deadline_days:
+      P1: 0
+      P2: 10
+      P3: 30
+    mandatory_notification:
+      triggers:
+        - "Hood suppression system failure"
+        - "Sewage backup in food preparation area"
+      notify_who: "Multnomah County Environmental Health"
+      notify_within_hours: 4
+
+  - regulation: "Oregon Elevator Safety Code (OAR 918-048)"
+    scope: "Concert Hall, Conference Center (elevator venues)"
+    systems_covered: [elevator]
+    inspection_authority: "Oregon Building Codes Division — Elevator Section"
+    corrective_action_deadline_days:
+      P1: 0
+      P2: 0
+    mandatory_notification:
+      triggers:
+        - "Any elevator entrapment"
+        - "Elevator out of service for > 30 days"
+        - "Equipment failure causing injury"
+      notify_who: "Oregon BCD Elevator Section"
+      notify_within_hours: 24
+    notes: "Elevator must be taken out of service immediately upon safety system failure. Restart requires state inspector sign-off."
+
+  - regulation: "Portland Fire Code (PCC 24.55)"
+    scope: "All venues"
+    systems_covered: [fire-extinguishers, fire-alarm, sprinkler-system, occupancy-loads, emergency-lighting]
+    inspection_authority: "Portland Fire & Rescue — Fire Prevention Division"
+    corrective_action_deadline_days:
+      P1: 0
+      P2: 15
+      P3: 60
+    mandatory_notification:
+      triggers:
+        - "Exceeding posted occupancy limits"
+        - "Fire suppression system out of service"
+      notify_who: "Portland Fire & Rescue"
+      notify_within_hours: 4

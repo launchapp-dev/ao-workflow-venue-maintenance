@@ -1,0 +1,21 @@
+{
+  "wo_id": "WO-2026-002",
+  "created_date": "2026-03-24",
+  "venue": "Meridian Concert Hall",
+  "zone": "mechanical-room",
+  "system": "hvac",
+  "description": "Inspect and replace compressor bearings on AHU-3. Document vibration levels before and after service. Verify compressor is operating within manufacturer specifications.",
+  "priority": "P2",
+  "emergency": false,
+  "finding_ref": "INS-2026-001",
+  "required_certification": "hvac-certified",
+  "estimated_hours": 6,
+  "estimated_cost": 1800,
+  "assigned_contractor": "portland-hvac",
+  "scheduled_date": "2026-03-28",
+  "due_date": "2026-03-25",
+  "status": "assigned",
+  "budget_flagged": false,
+  "approval_required": false,
+  "notes": "Summer concert season begins May. HVAC must be fully operational by May 1."
+}

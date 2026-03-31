@@ -1,0 +1,132 @@
+pm_tasks:
+  # HVAC
+  - id: pm-hvac-filters
+    system: hvac
+    task: "Replace HVAC air filters (all units)"
+    frequency: monthly
+    frequency_days: 30
+    estimated_hours: 2
+    required_certification: hvac-certified
+    parts_needed: ["MERV-13 filters — quantity varies by venue"]
+    applies_to: [concert-hall, conference-center, banquet-hall]
+    notes: "Concert hall: 12 AHUs. Conference center: 8 AHUs. Banquet hall: 4 AHUs."
+
+  - id: pm-hvac-quarterly
+    system: hvac
+    task: "Quarterly HVAC maintenance (coil cleaning, belt check, refrigerant verification)"
+    frequency: quarterly
+    frequency_days: 90
+    estimated_hours: 8
+    required_certification: hvac-certified
+    parts_needed: ["Drive belts (on-hand), coil cleaner, refrigerant (as needed)"]
+    applies_to: [concert-hall, conference-center, banquet-hall]
+
+  # Plumbing
+  - id: pm-plumbing-quarterly
+    system: plumbing
+    task: "Quarterly plumbing inspection and drain cleaning"
+    frequency: quarterly
+    frequency_days: 90
+    estimated_hours: 3
+    required_certification: licensed-plumber
+    parts_needed: ["Drain cleaner, wax ring replacements (stock)"]
+    applies_to: [concert-hall, conference-center, banquet-hall]
+
+  - id: pm-water-heater
+    system: plumbing
+    task: "Annual water heater inspection and anode rod replacement"
+    frequency: annual
+    frequency_days: 365
+    estimated_hours: 4
+    required_certification: licensed-plumber
+    parts_needed: ["Anode rods — 1 per water heater", "Temperature-pressure relief valves (stock)"]
+    applies_to: [concert-hall, conference-center, outdoor-amphitheater, banquet-hall]
+
+  # Electrical
+  - id: pm-electrical-semi-annual
+    system: electrical-panels
+    task: "Semi-annual electrical panel inspection and thermal imaging"
+    frequency: semi-annual
+    frequency_days: 180
+    estimated_hours: 4
+    required_certification: licensed-electrician
+    parts_needed: ["Thermal imaging camera (contractor supplies)", "Replacement breakers (stock)"]
+    applies_to: [concert-hall, conference-center, outdoor-amphitheater, banquet-hall]
+
+  - id: pm-lighting-lamps
+    system: electrical-panels
+    task: "Quarterly lamp replacement and lighting level check"
+    frequency: quarterly
+    frequency_days: 90
+    estimated_hours: 4
+    required_certification: general-contractor
+    parts_needed: ["LED lamps assorted — stock by venue", "Ballasts as needed"]
+    applies_to: [concert-hall, conference-center, banquet-hall]
+
+  # Fire Safety
+  - id: pm-fire-extinguisher-annual
+    system: fire-extinguishers
+    task: "Annual fire extinguisher service and 6-year maintenance"
+    frequency: annual
+    frequency_days: 365
+    estimated_hours: 3
+    required_certification: licensed-fire-protection
+    parts_needed: ["Extinguisher service tags", "Replacement extinguishers as needed"]
+    applies_to: [concert-hall, conference-center, outdoor-amphitheater, banquet-hall]
+    notes: "6-year maintenance (internal examination) and 12-year hydrostatic test as applicable."
+
+  - id: pm-sprinkler-annual
+    system: sprinkler-system
+    task: "Annual sprinkler system inspection and flow test"
+    frequency: annual
+    frequency_days: 365
+    estimated_hours: 10
+    required_certification: licensed-fire-protection
+    parts_needed: ["Spare sprinkler heads (per NFPA 25 stock requirements)"]
+    applies_to: [concert-hall, conference-center, banquet-hall]
+    notes: "Flow test requires utility notification. Schedule during low-demand period."
+
+  # General
+  - id: pm-door-hardware
+    system: general
+    task: "Semi-annual door hardware inspection (hinges, closers, latches, panic bars)"
+    frequency: semi-annual
+    frequency_days: 180
+    estimated_hours: 6
+    required_certification: general-contractor
+    parts_needed: ["Door closer springs", "Hinge pins", "Panic bar hardware"]
+    applies_to: [concert-hall, conference-center, outdoor-amphitheater, banquet-hall]
+    notes: "Particularly important for fire-rated door assemblies — check labels intact."
+
+  - id: pm-parking-lot
+    system: general
+    task: "Annual parking lot inspection (pavement, striping, lighting, signage)"
+    frequency: annual
+    frequency_days: 365
+    estimated_hours: 4
+    required_certification: general-contractor
+    parts_needed: ["Striping paint", "Signage as needed"]
+    applies_to: [concert-hall, conference-center, outdoor-amphitheater]
+
+  - id: pm-roof-inspection
+    system: structural
+    task: "Semi-annual roof inspection (membrane, flashing, drains, penetrations)"
+    frequency: semi-annual
+    frequency_days: 180
+    estimated_hours: 4
+    required_certification: general-contractor
+    parts_needed: ["Roofing tape", "Flashing sealant"]
+    applies_to: [concert-hall, conference-center, banquet-hall]
+    notes: "Inspect after first major storm of season."
+
+  # Kitchen (food service venues)
+  - id: pm-kitchen-hood-quarterly
+    system: kitchen-hood-suppression
+    task: "Quarterly kitchen hood cleaning"
+    frequency: quarterly
+    frequency_days: 90
+    estimated_hours: 3
+    required_certification: licensed-fire-protection
+    parts_needed: ["Hood cleaning chemicals (contractor supplies)"]
+    applies_to: [conference-center, banquet-hall]
+    notes: "Required by NFPA 96. Certificate posted in kitchen after each cleaning."

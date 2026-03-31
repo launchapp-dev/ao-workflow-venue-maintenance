@@ -1,0 +1,152 @@
+contractors:
+  - id: apex-fire-protection
+    name: "Apex Fire Protection Services"
+    specialties: [fire-alarm, sprinkler-system, fire-extinguishers, kitchen-hood-suppression]
+    certifications: [licensed-fire-protection, nfpa-certified]
+    hourly_rate: 145
+    emergency_rate: 220
+    availability:
+      standard: "Mon-Fri 07:00-17:00"
+      emergency: "24/7"
+    lead_time_days: 3
+    emergency_response_hours: 2
+    rating: 4.7
+    jobs_completed: 94
+    contact: "dispatch@apexfire.com"
+    phone: "503-555-0142"
+    license_number: "OFP-2024-0891"
+    license_expiry: "2026-06-30"
+    notes: "Preferred fire protection vendor. Strong NFPA 72 expertise."
+
+  - id: cascade-electric
+    name: "Cascade Electric Co."
+    specialties: [electrical-panels, emergency-lighting, general-electrical]
+    certifications: [licensed-electrician, nfpa-70e-certified]
+    hourly_rate: 135
+    emergency_rate: 200
+    availability:
+      standard: "Mon-Fri 07:00-18:00"
+      emergency: "24/7"
+    lead_time_days: 2
+    emergency_response_hours: 3
+    rating: 4.5
+    jobs_completed: 71
+    contact: "service@cascadeelectric.com"
+    phone: "503-555-0218"
+    license_number: "OEL-2023-4421"
+    license_expiry: "2025-12-31"
+    notes: "Solid electrical contractor. Check license renewal — expires Dec 2025."
+
+  - id: portland-hvac
+    name: "Portland HVAC Specialists"
+    specialties: [hvac, refrigeration, ventilation]
+    certifications: [hvac-certified, epa-608-certified, nate-certified]
+    hourly_rate: 125
+    emergency_rate: 195
+    availability:
+      standard: "Mon-Sat 06:00-18:00"
+      emergency: "Mon-Sat 06:00-22:00"
+    lead_time_days: 5
+    emergency_response_hours: 4
+    rating: 4.8
+    jobs_completed: 138
+    contact: "scheduling@portlandhvac.com"
+    phone: "503-555-0367"
+    license_number: "OHV-2024-1122"
+    license_expiry: "2026-03-31"
+    notes: "Best HVAC contractor in portfolio. Book early — high demand in summer."
+
+  - id: columbia-plumbing
+    name: "Columbia Basin Plumbing"
+    specialties: [plumbing, backflow-prevention, drain-cleaning]
+    certifications: [licensed-plumber, backflow-tester-certified]
+    hourly_rate: 115
+    emergency_rate: 175
+    availability:
+      standard: "Mon-Fri 07:00-17:00"
+      emergency: "24/7"
+    lead_time_days: 3
+    emergency_response_hours: 2
+    rating: 4.3
+    jobs_completed: 56
+    contact: "dispatch@columbiabasinplumbing.com"
+    phone: "503-555-0484"
+    license_number: "OPL-2024-7734"
+    license_expiry: "2026-01-31"
+    notes: "Good response time. Occasional communication issues on scheduling."
+
+  - id: willamette-structural
+    name: "Willamette Structural Engineering"
+    specialties: [structural, civil-engineering, foundation]
+    certifications: [licensed-structural-engineer, pe-licensed]
+    hourly_rate: 225
+    emergency_rate: 340
+    availability:
+      standard: "Mon-Fri 08:00-17:00"
+      emergency: "Mon-Fri 07:00-19:00"
+    lead_time_days: 14
+    emergency_response_hours: 8
+    rating: 4.9
+    jobs_completed: 22
+    contact: "projects@willamettestructural.com"
+    phone: "503-555-0591"
+    license_number: "OSE-2023-0099"
+    license_expiry: "2025-11-30"
+    notes: "Premium structural firm. Long lead time — book well in advance for annual inspections."
+
+  - id: access-solutions-nw
+    name: "Access Solutions Northwest"
+    specialties: [ada-accessibility, ada-consulting, accessibility-modifications]
+    certifications: [ada-consultant, certified-accessibility-consultant]
+    hourly_rate: 165
+    emergency_rate: 250
+    availability:
+      standard: "Mon-Fri 08:00-17:00"
+      emergency: "N/A"
+    lead_time_days: 10
+    emergency_response_hours: null
+    rating: 4.6
+    jobs_completed: 31
+    contact: "consult@accesssolutionsnw.com"
+    phone: "503-555-0628"
+    license_number: "CAC-2024-0156"
+    license_expiry: "2026-09-30"
+    notes: "Only ADA specialist in portfolio. Schedule annual inspections 4 weeks ahead."
+
+  - id: otis-elevator-service
+    name: "Otis Elevator Service"
+    specialties: [elevator, escalator, vertical-transport]
+    certifications: [elevator-mechanic, state-elevator-license]
+    hourly_rate: 185
+    emergency_rate: 280
+    availability:
+      standard: "Mon-Fri 07:00-17:00"
+      emergency: "24/7"
+    lead_time_days: 2
+    emergency_response_hours: 2
+    rating: 4.4
+    jobs_completed: 48
+    contact: "service.portland@otis.com"
+    phone: "503-555-0734"
+    license_number: "OEV-2024-0314"
+    license_expiry: "2026-06-30"
+    notes: "OEM service for elevator at Concert Hall and Conference Center."
+
+  - id: metro-general-contractors
+    name: "Metro General Contractors"
+    specialties: [general-contractor, carpentry, painting, concrete, landscaping]
+    certifications: [general-contractor, osha-10]
+    hourly_rate: 95
+    emergency_rate: 150
+    availability:
+      standard: "Mon-Sat 06:00-18:00"
+      emergency: "Mon-Sat 07:00-20:00"
+    lead_time_days: 5
+    emergency_response_hours: 6
+    rating: 4.1
+    jobs_completed: 203
+    contact: "dispatch@metrogc.com"
+    phone: "503-555-0812"
+    license_number: "OCB-2024-5521"
+    license_expiry: "2026-02-28"
+    notes: "Go-to for general repairs. Strong on cosmetic and carpentry work."

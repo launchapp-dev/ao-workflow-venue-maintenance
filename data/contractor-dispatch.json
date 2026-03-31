@@ -1,0 +1,29 @@
+[
+  {
+    "dispatch_id": "DISP-2026-001",
+    "wo_id": "WO-2026-001",
+    "contractor_id": "cascade-electric",
+    "dispatch_date": "2026-03-24",
+    "scheduled_date": "2026-03-26",
+    "confirmed": true,
+    "completion_status": "pending"
+  },
+  {
+    "dispatch_id": "DISP-2026-002",
+    "wo_id": "WO-2026-002",
+    "contractor_id": "portland-hvac",
+    "dispatch_date": "2026-03-24",
+    "scheduled_date": "2026-03-28",
+    "confirmed": true,
+    "completion_status": "pending"
+  },
+  {
+    "dispatch_id": "DISP-2026-003",
+    "wo_id": "WO-2026-003",
+    "contractor_id": "cascade-electric",
+    "dispatch_date": "2026-03-24",
+    "scheduled_date": "2026-03-27",
+    "confirmed": true,
+    "completion_status": "pending"
+  }
+]

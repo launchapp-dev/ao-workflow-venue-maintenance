@@ -1,0 +1,15 @@
+schedules:
+  - id: weekly-inspection-schedule
+    cron: "0 7 * * 1"
+    workflow_ref: weekly-inspection
+    enabled: true
+
+  - id: monthly-pm-cycle-schedule
+    cron: "0 6 1 * *"
+    workflow_ref: monthly-pm-cycle
+    enabled: true
+
+  - id: quarterly-report-schedule
+    cron: "0 8 1 1,4,7,10 *"
+    workflow_ref: quarterly-report
+    enabled: true

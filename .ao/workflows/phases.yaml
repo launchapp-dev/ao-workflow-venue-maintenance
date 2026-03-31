@@ -1,0 +1,484 @@
+phases:
+  # ── Weekly Inspection Workflow ──────────────────────────────────────────────
+
+  inspect-venues:
+    mode: agent
+    agent: inspector
+    directive: |
+      Conduct the weekly scheduled inspection across all four venues.
+
+      Steps:
+      1. Read config/venues.yaml to get the list of venues and their zones
+      2. Read config/inspection-schedule.yaml to know which systems are due for inspection this week
+      3. Read data/compliance-status.json to identify any systems with overdue or due-soon status
+      4. For each venue, go zone by zone and inspect every system that is due (or overdue)
+      5. Use sequential-thinking MCP to reason through any complex multi-system findings
+      6. Append all findings to data/inspection-log.json
+      7. Commit the updated inspection log to git with message "inspection: weekly sweep YYYY-MM-DD"
+
+      Document every finding — even clean inspections (severity: "none", finding: "No issues found").
+      Flag any system where the inspection was skipped and explain why.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  triage-findings:
+    mode: agent
+    agent: inspector
+    directive: |
+      Review today's inspection findings and determine the severity tier.
+
+      Steps:
+      1. Read data/inspection-log.json — look at entries from today's date
+      2. Count findings by severity: P1, P2, P3, P4, and "none"
+      3. Use sequential-thinking to evaluate whether any combinations of P3/P4 issues
+         together constitute a higher-priority concern (e.g., multiple failing lights in
+         a stairwell = P2 safety issue)
+      4. Produce a triage summary in your reasoning
+
+      Decision contract:
+      - verdict: "emergency" — one or more P1 findings exist (immediate contractor dispatch needed)
+      - verdict: "action-needed" — P2 or P3 findings exist (work orders needed, no immediate emergency)
+      - verdict: "clear" — only P4 findings or all-clear — defer to next PM window
+
+      Your response must end with a JSON object:
+      {"verdict": "<emergency|action-needed|clear>", "reasoning": "<brief explanation>",
+       "p1_count": 0, "p2_count": 0, "p3_count": 0, "p4_count": 0}
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  generate-work-orders:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Generate work orders for all actionable findings from the latest inspection.
+
+      Steps:
+      1. Read data/inspection-log.json — extract today's findings with severity P1, P2, or P3
+      2. Read config/contractors.yaml to understand available contractor specialties and certifications
+      3. Read data/budget-tracker.json to check remaining budget per venue
+      4. Check data/work-orders/ to determine the next WO sequence number (WO-YYYY-NNN)
+      5. For each P1/P2/P3 finding, create a work order file at data/work-orders/WO-YYYY-NNN.json
+         - Set due dates: P1 = today + 4 hours, P2 = today + 1 day, P3 = today + 7 days
+         - Set required_certification based on system type (fire systems → licensed-fire-protection,
+           electrical → licensed-electrician, HVAC → hvac-certified, plumbing → licensed-plumber,
+           structural → licensed-structural-engineer, general → general-contractor)
+         - Flag budget_flagged: true if estimated_cost > 5000
+         - Flag approval_required: true if work order will exceed 90% of remaining budget
+      6. Update data/budget-tracker.json to reflect newly committed costs
+      7. Commit new work order files to git with message "work-orders: generated N orders YYYY-MM-DD"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  dispatch-contractors:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Assign contractors to all open, unassigned work orders and schedule the work.
+
+      Steps:
+      1. Read all work order files in data/work-orders/ with status "open"
+      2. Read config/contractors.yaml to get contractor specialties, certifications, availability, rates
+      3. For each work order:
+         a. Find contractors whose certifications match required_certification
+         b. Among qualifying contractors, prefer: highest rating → best availability → lowest rate
+         c. Check that scheduled_date avoids event conflicts (read data/event-calendar.json if it exists,
+            otherwise note the assumption that no events are scheduled this week)
+         d. Update the work order: set assigned_contractor, scheduled_date, status → "assigned"
+      4. Append all dispatch records to data/contractor-dispatch.json
+      5. For P1 (emergency) work orders: if no qualified contractor can respond within 4 hours,
+         note ESCALATION REQUIRED in your output and mark the WO with a comment
+      6. Commit updated work orders and dispatch log to git with message "dispatch: assigned N contractors YYYY-MM-DD"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  update-compliance:
+    mode: agent
+    agent: compliance-officer
+    directive: |
+      Update compliance status for all systems that were inspected this week.
+
+      Steps:
+      1. Read data/inspection-log.json — get today's inspection records
+      2. Read data/compliance-status.json — current status for all venue+system combinations
+      3. Read config/inspection-schedule.yaml — get required inspection frequencies
+      4. Read config/compliance-requirements.yaml — get regulatory standards
+      5. For each inspected system:
+         a. Update last_inspection_date to today
+         b. Compute next_due_date based on inspection frequency
+         c. If finding severity = "none": set status = "compliant"
+         d. If finding severity = P3/P4: set status = "compliant" but note finding in open_findings
+         e. If finding severity = P2: set status = "due-soon" with corrective_action_deadline = today + 30 days
+         f. If finding severity = P1: set status = "violation" with corrective_action_deadline = today + 3 days;
+            check compliance-requirements.yaml to determine if regulatory notification is required
+      6. For any system NOT inspected but with next_due_date in the past: set status = "overdue"
+      7. Write updated data/compliance-status.json
+      8. Commit with message "compliance: updated status after weekly inspection YYYY-MM-DD"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  review-compliance:
+    mode: agent
+    agent: compliance-officer
+    directive: |
+      Review the overall compliance posture after this week's inspection cycle.
+
+      Steps:
+      1. Read data/compliance-status.json
+      2. Use sequential-thinking to analyze: which venues have violations, which have overdue items,
+         which corrective actions have upcoming deadlines
+      3. Count: total systems, compliant, due-soon, overdue, violation
+      4. Identify any corrective actions with deadlines within 14 days
+      5. Check whether all systems that needed inspection this cycle were actually inspected
+         (compare config/inspection-schedule.yaml due dates vs data/inspection-log.json entries)
+
+      Decision contract:
+      - verdict: "compliant" — all systems current, zero overdue or violation status
+      - verdict: "action-required" — overdue or violation items exist; corrective actions logged and tracked
+      - verdict: "rework" — inspection data is incomplete (missing venues/zones that were due); re-inspect
+
+      Response must end with:
+      {"verdict": "<compliant|action-required|rework>", "reasoning": "<explanation>",
+       "violations": 0, "overdue": 0, "corrective_actions_due_14d": 0}
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  # ── Emergency Response Workflow ─────────────────────────────────────────────
+
+  assess-emergency:
+    mode: agent
+    agent: inspector
+    directive: |
+      Assess the reported emergency situation at the venue.
+
+      The emergency report comes from the task description. Extract:
+      - Which venue and zone is affected
+      - What system has failed or is at risk
+      - Current impact on venue operations (can venue operate safely? Is it occupied?)
+      - Potential knock-on effects on other systems
+
+      Steps:
+      1. Read config/venues.yaml to understand the affected venue's layout and systems
+      2. Read data/compliance-status.json to check if this system had any pre-existing issues
+      3. Use sequential-thinking to reason through the safety implications
+      4. Write your assessment to data/inspection-log.json as an emergency inspection entry
+         with severity P1 or P2 as appropriate
+      5. Commit the emergency inspection record to git with message "emergency-inspect: <venue> <system> YYYY-MM-DD"
+
+      Be explicit about: is this a P1 (venue cannot operate / safety hazard) or P2 (major degradation)?
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  emergency-dispatch:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Determine if qualified contractor can respond within 4 hours and make dispatch decision.
+
+      Steps:
+      1. Read the emergency inspection entry from data/inspection-log.json (most recent entry)
+      2. Read config/contractors.yaml — find contractors whose certification matches the system type
+      3. Check each qualified contractor's availability for emergency response (same-day)
+      4. If a qualified contractor can respond within 4 hours:
+         - Record intent in data/contractor-dispatch.json
+         - verdict: "dispatched"
+      5. If NO qualified contractor can respond within 4 hours:
+         - Document which contractors were checked and why unavailable
+         - verdict: "escalate" (manual intervention — management must be paged)
+      6. If the assessment shows this is actually P2 or lower:
+         - verdict: "downgrade" (route to weekly inspection cycle, not emergency response)
+
+      Decision contract:
+      - verdict: "dispatched" — contractor assigned and can respond in time
+      - verdict: "escalate" — no contractor available, manual intervention needed
+      - verdict: "downgrade" — not a true emergency, re-classify
+
+      Response must end with:
+      {"verdict": "<dispatched|escalate|downgrade>", "reasoning": "<explanation>",
+       "contractor_id": "<id or null>", "eta_hours": 0}
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  create-emergency-wo:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Create an emergency work order for the dispatched contractor.
+
+      Steps:
+      1. Read the emergency inspection entry from data/inspection-log.json
+      2. Read data/contractor-dispatch.json for the emergency dispatch record
+      3. Check data/work-orders/ for next WO sequence number
+      4. Create data/work-orders/WO-YYYY-NNN.json with:
+         - emergency: true
+         - priority: P1
+         - due_date: today + 4 hours (ISO format)
+         - status: "assigned"
+         - All required fields filled from the assessment
+      5. Update data/budget-tracker.json — mark estimated cost as committed; flag if over $5,000
+      6. Commit with message "emergency-wo: WO-YYYY-NNN created YYYY-MM-DD"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  log-compliance-impact:
+    mode: agent
+    agent: compliance-officer
+    directive: |
+      Assess and document the compliance impact of the emergency.
+
+      Steps:
+      1. Read the emergency work order from data/work-orders/ (most recent emergency: true entry)
+      2. Read config/compliance-requirements.yaml for the affected system type
+      3. Determine: does this emergency constitute a compliance violation?
+         - Fire system failure → likely NFPA 101 violation requiring immediate notification
+         - Structural damage → may require building department notification
+         - ADA system failure (accessible route, lift) → ADA corrective action required
+      4. Update data/compliance-status.json — set status to "violation" for affected system
+         with corrective_action_deadline matching the regulatory requirement
+      5. If regulatory notification is required, document this explicitly:
+         - Which agency must be notified
+         - Notification deadline
+         - What information they require
+      6. Commit with message "compliance: emergency impact logged <venue> <system> YYYY-MM-DD"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  # ── Monthly PM Cycle Workflow ────────────────────────────────────────────────
+
+  generate-pm-schedule:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Generate work orders for all preventive maintenance tasks due this month.
+
+      Steps:
+      1. Read config/preventive-maintenance.yaml — get all PM tasks with their frequencies
+      2. Read data/maintenance-history.json — find last completion date for each PM task at each venue
+      3. Determine which PM tasks are due this month (last_completed + frequency <= end of this month)
+      4. Read config/contractors.yaml to identify qualified contractors for each task type
+      5. Check data/work-orders/ for next sequence number
+      6. For each due PM task at each venue:
+         - Create a work order in data/work-orders/WO-YYYY-NNN.json
+         - Set priority P3, status "open"
+         - Batch multiple tasks at same venue to same contractor where certifications allow
+      7. Update data/budget-tracker.json with committed PM costs
+      8. Commit all new PM work orders with message "pm-cycle: generated N orders for <YYYY-MM>"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  dispatch-pm-work:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Assign contractors to all open PM work orders for this month's cycle.
+
+      Steps:
+      1. Read all PM work orders from data/work-orders/ with status "open" created in this cycle
+      2. Read config/contractors.yaml for contractor availability and specialties
+      3. Optimize scheduling:
+         - Group same-venue PM tasks to the same contractor's visit where possible
+         - Spread work across the month to avoid contractor bottlenecks
+         - Avoid the first and last 3 days of month (events tend to cluster there)
+      4. Update each work order: set assigned_contractor, scheduled_date, status → "assigned"
+      5. Append dispatch records to data/contractor-dispatch.json
+      6. Commit with message "pm-dispatch: assigned N contractors for <YYYY-MM>"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  review-pm-plan:
+    mode: agent
+    agent: compliance-officer
+    directive: |
+      Review the monthly PM schedule for completeness and compliance coverage.
+
+      Steps:
+      1. Read config/preventive-maintenance.yaml — full list of required PM tasks
+      2. Read config/inspection-schedule.yaml — identify any compliance inspections due this month
+      3. Read all PM work orders created this cycle from data/work-orders/
+      4. Cross-check: are ALL required PM tasks for this month covered by work orders?
+      5. Check if any regulatory inspection (fire safety quarterly, electrical semi-annual, etc.)
+         is due this month and has a corresponding work order
+      6. Read data/budget-tracker.json — check if budget is sufficient for all planned PM work
+
+      Decision contract:
+      - verdict: "approve" — all required PM tasks are covered, budget is sufficient
+      - verdict: "rework" — missing required tasks or scheduling conflicts exist (specify what's missing)
+      - verdict: "flag" — budget insufficient for all required PM tasks (management must prioritize)
+
+      Response must end with:
+      {"verdict": "<approve|rework|flag>", "reasoning": "<explanation>",
+       "tasks_covered": 0, "tasks_missing": 0, "budget_sufficient": true}
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  # ── Close Work Orders Workflow ───────────────────────────────────────────────
+
+  verify-completion:
+    mode: agent
+    agent: inspector
+    directive: |
+      Review the contractor's completion report for the work order being closed.
+
+      The task description specifies the work order ID (WO-YYYY-NNN) being closed.
+
+      Steps:
+      1. Read the work order file from data/work-orders/WO-YYYY-NNN.json
+      2. Read the original finding from data/inspection-log.json (finding_ref field)
+      3. Review the completion report (if provided in task description or in work order notes)
+      4. Verify:
+         - Was the correct system addressed?
+         - Does the described repair match what the work order specified?
+         - Are any compliance certifications or permits referenced (required for fire/electrical/structural)?
+         - Is there any indication of partial completion or deferred items?
+      5. Write your assessment to the work order's completion_notes field
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  assess-quality:
+    mode: agent
+    agent: inspector
+    directive: |
+      Rate the quality of the completed work and decide whether to accept or reject it.
+
+      Steps:
+      1. Review the work order including completion_notes from verify-completion phase
+      2. Use sequential-thinking to evaluate quality against professional standards for this system type
+      3. Consider: was the work done correctly? Did it fully address the finding? Were proper materials used?
+         Was work completed on time (vs. due_date)? Is there any safety concern with the workmanship?
+
+      Decision contract:
+      - verdict: "accepted" — work meets professional standards, fully addresses the finding
+      - verdict: "deficient" — work is incomplete or substandard but fixable by same contractor (rework)
+      - verdict: "rejected" — work is unacceptable (safety risk, wrong approach, or contractor not responsive)
+
+      Response must end with:
+      {"verdict": "<accepted|deficient|rejected>", "reasoning": "<explanation>",
+       "quality_score": 1-5, "deficiencies": []}
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  close-and-archive:
+    mode: agent
+    agent: dispatcher
+    directive: |
+      Close the accepted work order and archive it to maintenance history.
+
+      Steps:
+      1. Read the work order file from data/work-orders/
+      2. Update work order status to "closed", set completed_date to today
+      3. Update the assigned contractor's rating in config/contractors.yaml based on quality_score
+         (running average: new_rating = (old_rating * count + quality_score) / (count + 1))
+      4. Append record to data/maintenance-history.json:
+         {wo_id, venue, zone, system, description, contractor, actual_cost, completion_date, quality_rating}
+      5. Update data/budget-tracker.json:
+         - Move estimated_cost from "committed" to "spent"
+         - Adjust if actual_cost differs from estimated
+      6. Commit with message "closed: WO-YYYY-NNN completed YYYY-MM-DD quality:<score>"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  update-compliance-records:
+    mode: agent
+    agent: compliance-officer
+    directive: |
+      If the closed work order was compliance-related, update compliance status.
+
+      Steps:
+      1. Read the closed work order from data/maintenance-history.json (most recent entry)
+      2. Check data/compliance-status.json — does the venue+system combination have a status
+         of "overdue", "violation", or an open corrective action?
+      3. If yes:
+         - Update status based on work quality:
+           * quality_score >= 4: set status = "compliant", clear corrective_action_deadline
+           * quality_score 3: set status = "compliant" with note to re-inspect in 30 days
+           * quality_score < 3: set status = "overdue" (work accepted but borderline — re-inspect soon)
+         - If this was a regulatory violation with required notification, document that
+           corrective action was completed with the completion date
+      4. Commit with message "compliance: corrective action closed <venue> <system> YYYY-MM-DD"
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true
+
+  # ── Quarterly Report Workflow ────────────────────────────────────────────────
+
+  compile-metrics:
+    mode: agent
+    agent: reporter
+    directive: |
+      Aggregate maintenance performance metrics for the quarterly report.
+
+      Steps:
+      1. Read all files in data/work-orders/ — categorize by status and priority
+      2. Read data/maintenance-history.json — calculate for the past 90 days:
+         - Average response time by priority (P1/P2/P3) from created_date to completion_date
+         - PM completion rate: completed PM work orders / total PM work orders
+         - Total maintenance spend by venue and by category
+      3. Read config/preventive-maintenance.yaml to calculate PM backlog
+         (tasks due vs. tasks completed this quarter)
+      4. Write a structured JSON metrics summary to data/quarterly-metrics.json
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  compile-compliance-summary:
+    mode: agent
+    agent: compliance-officer
+    directive: |
+      Produce the compliance section of the quarterly report.
+
+      Steps:
+      1. Read data/compliance-status.json — full picture of all venue+system combinations
+      2. Read config/inspection-schedule.yaml — compute what's due in next 90 days
+      3. Identify and list:
+         - Systems currently in violation (critical)
+         - Systems overdue for inspection (urgent)
+         - Corrective actions with deadlines in next 30 days
+         - Upcoming regulatory inspections in next quarter
+      4. Write compliance summary to data/compliance-summary-<YYYY-Q>.json
+         where Q is current quarter number (1-4)
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-quarterly-report:
+    mode: agent
+    agent: reporter
+    directive: |
+      Compile the complete quarterly facility maintenance report.
+
+      Steps:
+      1. Read data/quarterly-metrics.json (from compile-metrics phase)
+      2. Read data/compliance-summary-<YYYY-Q>.json (from compile-compliance-summary phase)
+      3. Read data/budget-tracker.json for full budget analysis
+      4. Generate reports/YYYY-QN-facility-report.md with sections:
+         - Executive Summary (headline KPIs with status indicators ✅ ⚠️ 🚨)
+         - Maintenance Operations (work orders, response times, PM completion)
+         - Compliance Status (by venue, by system type, upcoming deadlines)
+         - Financial Summary (budget utilization, spend by category, forecast)
+         - Contractor Performance (ratings, reliability, cost variance)
+         - Recommendations (top 3-5 actions for next quarter)
+      5. Use markdown tables for all metrics — make it scan-friendly for executives
+    capabilities:
+      mutates_state: true
+      writes_files: true

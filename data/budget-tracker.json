@@ -1,0 +1,58 @@
+{
+  "fiscal_year": 2026,
+  "last_updated": "2026-03-24",
+  "annual_allocation": {
+    "concert-hall": 85000,
+    "conference-center": 60000,
+    "outdoor-amphitheater": 45000,
+    "banquet-hall": 50000,
+    "total": 240000
+  },
+  "spent_to_date": {
+    "concert-hall": 18400,
+    "conference-center": 12100,
+    "outdoor-amphitheater": 3200,
+    "banquet-hall": 9850,
+    "total": 43550
+  },
+  "committed": {
+    "concert-hall": 2650,
+    "conference-center": 1200,
+    "outdoor-amphitheater": 0,
+    "banquet-hall": 1800,
+    "total": 5650
+  },
+  "available": {
+    "concert-hall": 63950,
+    "conference-center": 46700,
+    "outdoor-amphitheater": 41800,
+    "banquet-hall": 38350,
+    "total": 190800
+  },
+  "budget_utilization_pct": {
+    "concert-hall": 25.0,
+    "conference-center": 22.2,
+    "outdoor-amphitheater": 7.6,
+    "banquet-hall": 23.3,
+    "total": 20.5
+  },
+  "spend_by_category": {
+    "hvac": 6200,
+    "fire-safety": 3850,
+    "electrical": 4200,
+    "plumbing": 2300,
+    "structural": 0,
+    "general-repairs": 18500,
+    "ada-compliance": 0,
+    "preventive-maintenance": 8500
+  },
+  "flagged_items": [
+    {
+      "wo_id": "WO-2025-018",
+      "description": "Concert hall seat refurbishment exceeded $5,000 threshold",
+      "amount": 8200,
+      "approved_by": "facilities-director",
+      "approval_date": "2025-06-15"
+    }
+  ]
+}

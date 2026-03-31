@@ -1,0 +1,98 @@
+[
+  {
+    "inspection_id": "INS-2026-001",
+    "date": "2026-03-24",
+    "venue": "Meridian Concert Hall",
+    "zone": "mechanical-room",
+    "system": "hvac",
+    "finding": "AHU-3 compressor showing unusual vibration and bearing noise",
+    "severity": "P2",
+    "overdue_compliance": false,
+    "inspector_notes": "Intermittent metal-on-metal sound from compressor unit. Vibration measurably higher than baseline. Recommend inspection and bearing replacement before summer concert season.",
+    "photos_referenced": ["ahu3-vibration-20260324.jpg"]
+  },
+  {
+    "inspection_id": "INS-2026-002",
+    "date": "2026-03-24",
+    "venue": "Meridian Concert Hall",
+    "zone": "seating-balcony",
+    "system": "emergency-lighting",
+    "finding": "3 emergency light units non-functional in balcony section B",
+    "severity": "P2",
+    "overdue_compliance": false,
+    "inspector_notes": "Units 14B, 17B, and 22B did not illuminate during test. Battery or bulb failure. NFPA 101 requires functioning emergency lighting in all occupied areas. Replace before any public event.",
+    "photos_referenced": []
+  },
+  {
+    "inspection_id": "INS-2026-003",
+    "date": "2026-03-24",
+    "venue": "Meridian Concert Hall",
+    "zone": "lobby-main",
+    "system": "general",
+    "finding": "Slip-resistant coating worn in wet zone near main entrance water feature",
+    "severity": "P3",
+    "overdue_compliance": false,
+    "inspector_notes": "Anti-slip surface showing wear in 8x4 ft area. Increased slip risk during rainy weather when patrons track in water. Refinish or replace surface treatment.",
+    "photos_referenced": []
+  },
+  {
+    "inspection_id": "INS-2026-004",
+    "date": "2026-03-24",
+    "venue": "Cascade Conference Center",
+    "zone": "catering-kitchen",
+    "system": "kitchen-hood-suppression",
+    "finding": "No issues found — system operational",
+    "severity": "none",
+    "overdue_compliance": false,
+    "inspector_notes": "Hood and suppression system in good condition. Last cleaned 2026-01-15. Next cleaning due 2026-04-15.",
+    "photos_referenced": []
+  },
+  {
+    "inspection_id": "INS-2026-005",
+    "date": "2026-03-24",
+    "venue": "Cascade Conference Center",
+    "zone": "parking-garage",
+    "system": "electrical-panels",
+    "finding": "Panel C breakers 14 and 16 showing heat signatures above threshold",
+    "severity": "P2",
+    "overdue_compliance": false,
+    "inspector_notes": "Thermal imaging shows 22°C rise over ambient on breakers 14 and 16 in Panel C. Above the 15°C NFPA 70E warning threshold. Loose connection or overloaded circuit. Schedule electrician before next high-occupancy event.",
+    "photos_referenced": ["panel-c-thermal-20260324.jpg"]
+  },
+  {
+    "inspection_id": "INS-2026-006",
+    "date": "2026-03-24",
+    "venue": "Riverfront Banquet Hall",
+    "zone": "restrooms",
+    "system": "plumbing",
+    "finding": "Women's restroom — floor drain backing up in stall 3",
+    "severity": "P3",
+    "overdue_compliance": false,
+    "inspector_notes": "Slow drain in stall 3. No immediate backup but running slowly. Likely partial blockage in drain line. Clear before weekend events.",
+    "photos_referenced": []
+  },
+  {
+    "inspection_id": "INS-2026-007",
+    "date": "2026-03-24",
+    "venue": "Riverfront Banquet Hall",
+    "zone": "outdoor-terrace",
+    "system": "structural",
+    "finding": "Hairline cracks in terrace railing base posts — 2 locations",
+    "severity": "P2",
+    "overdue_compliance": false,
+    "inspector_notes": "Two railing posts on east terrace show hairline concrete cracks at base. Posts feel solid when tested but cracks are new since last inspection. Could be cosmetic or early sign of rebar corrosion. Structural engineer assessment needed before terrace opens for events.",
+    "photos_referenced": ["terrace-crack-1-20260324.jpg", "terrace-crack-2-20260324.jpg"]
+  },
+  {
+    "inspection_id": "INS-2026-008",
+    "date": "2026-03-24",
+    "venue": "Hillside Amphitheater",
+    "zone": "stage-covered",
+    "system": "structural",
+    "finding": "No issues found — pre-season structural check complete",
+    "severity": "none",
+    "overdue_compliance": false,
+    "inspector_notes": "Pre-season inspection. Stage, roof structure, and rigging points all appear sound. No concerns.",
+    "photos_referenced": []
+  }
+]
